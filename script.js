@@ -26,14 +26,32 @@ function renderOverview(){
  '<section class="panel"><div class="panel-heading"><div><span class="panel-kicker">ATIVIDADE RECENTE</span><h2>Últimos registros</h2></div><button class="text-btn" data-go="records">Todos os registros ↗</button></div>'+eventsTable(ev.slice(0,6))+'</section>';
 }
 function stat(label,value,sub){return '<article class="stat-card"><div class="stat-top">'+label+'</div><div class="stat-value">'+esc(value)+'</div><div class="stat-foot">'+esc(sub)+'</div></article>'}
-function memberRow(m){return '<div class="team-row"><img class="member-avatar-img" src="'+esc(m.avatar)+'" alt=""><div class="member-info"><strong>'+esc(m.name)+'</strong><small>'+esc(m.highest_role)+'</small></div><span class="member-role-count">'+(m.roles||[]).length+' cargo(s)</span></div>'}
+function memberRow(m){return '<button class="team-row team-row-button" type="button" data-member-id="'+esc(m.id)+'"><img class="member-avatar-img" src="'+esc(m.avatar)+'" alt=""><span class="member-info"><strong>'+esc(m.name)+'</strong><small>'+esc(m.highest_role)+'</small></span><span class="member-role-count">'+(m.roles||[]).length+' cargo(s) ↗</span></button>'}
+function roleIcon(name){
+ const n=String(name||"").toLowerCase();
+ if(n.includes("fundador")||n.includes("presidente"))return "♛";
+ if(n.includes("1st")||n.includes("staff"))return "✦";
+ if(n.includes("coorden"))return "◇";
+ if(n.includes("diretor"))return "▥";
+ if(n.includes("gerente"))return "▣";
+ if(n.includes("supervisor"))return "⬡";
+ if(n.includes("estagi"))return "✧";
+ return "✦";
+}
 function renderTeam(){
  const members=solarData.staff_members||[];
- return pageHeader(pageInfo.team)+'<div class="panel"><div class="panel-heading"><div><span class="panel-kicker">MEMBROS AUTORIZADOS</span><h2>'+members.length+' pessoas na equipe</h2></div><span class="live-tag">DADOS DO DISCORD</span></div><div class="real-team-grid">'+(members.length?members.map(m=>'<article class="real-member"><img src="'+esc(m.avatar)+'" alt=""><div><strong>'+esc(m.name)+'</strong><small>'+esc(m.username)+'</small><span class="member-main-role">'+esc(m.highest_role)+'</span></div></article>').join(""):'<p class="empty-state">Nenhum membro da equipe foi retornado pelo Kaito.</p>')+'</div></div>';
+ return pageHeader(pageInfo.team)+'<div class="team-intro-banner"><div class="team-banner-symbol">☀</div><div><span class="panel-kicker">SOLAR TRADES · EQUIPE OFICIAL</span><h2>Uma equipe forte. Uma comunidade ainda maior.</h2><p>Selecione um integrante para ver seu perfil, cargos e informações.</p></div><div class="team-banner-crown">♛</div></div><div class="team-toolbar"><div><span class="panel-kicker">QUEM FAZ A SOLAR ACONTECER</span><h2>'+members.length+' integrante(s)</h2></div><label class="team-search"><span>⌕</span><input id="teamSearch" type="search" placeholder="Buscar membro ou cargo..." autocomplete="off"></label></div><div class="member-card-grid" id="memberCardGrid">'+(members.length?members.map(m=>'<button class="member-card" type="button" data-member-id="'+esc(m.id)+'"><span class="member-card-glow"></span><span class="member-card-avatar-wrap"><img src="'+esc(m.avatar)+'" alt="" loading="lazy"><i>✦</i></span><span class="member-card-copy"><strong>'+esc(m.name)+'</strong><small>@'+esc(m.username)+'</small><span class="member-card-role"><b>'+roleIcon(m.highest_role)+'</b>'+esc(m.highest_role)+'</span></span><span class="member-card-footer"><span>'+((m.roles||[]).length)+' cargo(s)</span><span>VER PERFIL ↗</span></span></button>').join(""):'<p class="empty-state">Nenhum membro da equipe foi retornado pelo Kaito.</p>')+'</div><p class="team-search-empty" id="teamSearchEmpty" hidden>Nenhum integrante corresponde à sua busca.</p>';
+}
+function openMember(id){
+ const m=(solarData?.staff_members||[]).find(x=>String(x.id)===String(id));
+ if(!m)return;
+ const modal=document.getElementById("memberModal"),content=document.getElementById("memberModalContent");
+ content.innerHTML='<div class="member-modal-hero"><div class="member-modal-avatar"><img src="'+esc(m.avatar)+'" alt=""></div><span class="panel-kicker">PERFIL DA EQUIPE · SOLAR TRADES</span><h2 id="memberModalName">'+esc(m.name)+'</h2><p>@'+esc(m.username)+'</p><span class="member-modal-main-role">'+roleIcon(m.highest_role)+' '+esc(m.highest_role)+'</span></div><div class="member-modal-section"><span class="panel-kicker">CARGOS NO SERVIDOR</span><div class="member-modal-roles">'+(m.roles||[]).map(r=>'<span><i style="background:'+esc(r.color)+'"></i>'+esc(r.name)+'</span>').join("")+'</div></div><div class="member-modal-meta"><div><small>ENTROU NO SERVIDOR</small><strong>'+esc(fmtDate(m.joined_at))+'</strong></div><div><small>ID DO DISCORD</small><strong>'+esc(m.id)+'</strong></div></div><div class="member-modal-actions"><a href="https://discord.com/users/'+encodeURIComponent(m.id)+'" target="_blank" rel="noopener noreferrer">ABRIR PERFIL NO DISCORD ↗</a><button type="button" data-copy-member="'+esc(m.id)+'">COPIAR ID</button></div>';
+ modal.hidden=false;document.body.classList.add("modal-open");
 }
 function renderHierarchy(){
  const roles=solarData.staff_roles||[],members=solarData.staff_members||[];
- return pageHeader(pageInfo.hierarchy)+'<div class="hierarchy-list">'+roles.map((r,i)=>'<article class="hierarchy-card"><div class="hierarchy-number">'+String(i+1).padStart(2,"0")+'</div><span class="role-color" style="background:'+esc(r.color)+'"></span><div class="hierarchy-role-main"><strong>'+esc(r.name)+'</strong><small>Posição '+esc(r.position)+' · '+esc(r.members)+' membro(s)</small></div><span class="hierarchy-chevron">⌄</span><div class="hierarchy-members">'+members.filter(m=>(m.roles||[]).some(x=>x.id===r.id)).map(m=>'<span>'+esc(m.name)+'</span>').join("")+'</div></article>').join("")+'</div>';
+ return pageHeader(pageInfo.hierarchy)+'<div class="hierarchy-intro"><span>♛</span><div><b>Estrutura oficial da Solar</b><small>Toque em um integrante para abrir seu perfil completo.</small></div></div><div class="hierarchy-list">'+roles.map((r,i)=>'<article class="hierarchy-card"><div class="hierarchy-number">'+String(i+1).padStart(2,"0")+'</div><span class="role-color" style="background:'+esc(r.color)+'"></span><div class="hierarchy-role-main"><strong>'+esc(r.name)+'</strong><small>Posição '+esc(r.position)+' · '+esc(r.members)+' membro(s)</small></div><span class="hierarchy-chevron">✦</span><div class="hierarchy-members">'+members.filter(m=>(m.roles||[]).some(x=>x.id===r.id)).map(m=>'<button type="button" data-member-id="'+esc(m.id)+'"><img src="'+esc(m.avatar)+'" alt="">'+esc(m.name)+' ↗</button>').join("")+'</div></article>').join("")+'</div>';
 }
 function renderPerformance(){
  const s=solarData.summary||{};
@@ -53,6 +71,10 @@ function showPage(page){
  if(!solarData){root.innerHTML=pageHeader(info)+'<div class="data-error">Os dados do Kaito ainda não foram carregados.</div>';return}
  root.innerHTML=({overview:renderOverview,team:renderTeam,hierarchy:renderHierarchy,performance:renderPerformance,records:renderRecords}[page]||renderOverview)();
  root.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
+ root.querySelectorAll("[data-member-id]").forEach(b=>b.addEventListener("click",()=>openMember(b.dataset.memberId)));
+ const search=document.getElementById("teamSearch");
+ if(search)search.addEventListener("input",()=>{const q=search.value.trim().toLocaleLowerCase("pt-BR");let shown=0;document.querySelectorAll("#memberCardGrid .member-card").forEach(card=>{const m=solarData.staff_members.find(x=>String(x.id)===card.dataset.memberId);const hay=[m?.name,m?.username,m?.highest_role,...(m?.roles||[]).map(r=>r.name)].join(" ").toLocaleLowerCase("pt-BR");const visible=hay.includes(q);card.hidden=!visible;if(visible)shown++});document.getElementById("teamSearchEmpty").hidden=shown!==0;});
+
 }
 document.querySelectorAll(".nav-link").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 document.getElementById("menuToggle").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
@@ -82,3 +104,10 @@ async function initializeSolarLogin(){
  button.addEventListener("click",()=>{button.disabled=true;button.textContent="Conectando ao Discord…";location.href="/api/auth/login"});
 }
 initializeSolarLogin();
+
+document.getElementById("memberModal").addEventListener("click",event=>{
+ if(event.target.closest("[data-close-member]")){document.getElementById("memberModal").hidden=true;document.body.classList.remove("modal-open")}
+ const copy=event.target.closest("[data-copy-member]");
+ if(copy){navigator.clipboard?.writeText(copy.dataset.copyMember).then(()=>{copy.textContent="ID COPIADO ✓"}).catch(()=>{copy.textContent=copy.dataset.copyMember})}
+});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"){const modal=document.getElementById("memberModal");if(modal&&!modal.hidden){modal.hidden=true;document.body.classList.remove("modal-open")}}});
