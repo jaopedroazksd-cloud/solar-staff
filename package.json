@@ -1,11 +1,11 @@
 {
-  "name": "base44-tanstack-app",
+  "name": "solar-staff-static",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build",
+    "build": "node build-static.mjs",
     "lint": "eslint . --quiet",
     "lint:fix": "eslint . --fix",
     "preview": "vite preview"
