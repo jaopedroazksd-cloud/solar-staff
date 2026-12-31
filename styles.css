@@ -27,3 +27,10 @@
  .login-benefits>div>span{flex:0 0 34px;width:34px;height:34px}
  .login-footer{margin-top:0}
 }
+
+/* A animação enviada é a marca Solar, não o ícone do Discord. */
+.brand-mark{overflow:hidden;padding:0}
+.brand-mark .solar-logo-gif{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.login-card-mark{overflow:hidden;padding:0}
+.login-card-mark .solar-logo-gif{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.discord-login .discord-logo{width:21px;height:21px;display:block;flex:0 0 21px;max-width:21px;max-height:21px}
