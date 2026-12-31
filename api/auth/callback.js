@@ -22,7 +22,7 @@ export default async function handler(req,res) {
     const user=await userResponse.json();
     const member=await memberResponse.json();
     if (!userResponse.ok || !memberResponse.ok || !user.id) throw new Error("not_a_server_member");
-    const payload={user:{id:user.id,username:user.username,global_name:user.global_name||user.username,avatar:user.avatar||null},roles:Array.isArray(member.roles)?member.roles:[],access_token:token.access_token,refresh_token:token.refresh_token||null,exp:Date.now()+Math.min((token.expires_in||28800),28800)*1000};
+    const payload={user:{id:user.id,username:user.username,global_name:user.global_name||user.username,avatar:user.avatar||null},roles:Array.isArray(member.roles)?member.roles:[],exp:Date.now()+Math.min((token.expires_in||28800),28800)*1000};
     setCookie(res,sessionCookieName, (await import("./_session.js")).makeCookie(payload),Math.min(token.expires_in||28800,28800));
     return res.redirect("/");
   } catch (e) {
