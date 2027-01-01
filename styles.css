@@ -90,3 +90,25 @@
 @keyframes solarFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-7px) rotate(4deg)}}
 @media(max-width:600px){.member-modal{padding:10px}.member-modal-card{max-height:90svh;border-radius:13px}.profile-cover{height:105px}.profile-main{gap:13px;padding:0 16px 17px}.profile-avatar-3d{width:82px;height:82px;flex-basis:82px;margin-top:-30px;border-radius:22px}.profile-avatar-3d img{border-radius:18px}.profile-identity h2{font-size:18px}.profile-info-grid{padding:15px 16px;gap:8px}.profile-info-card{min-height:82px;padding:10px}.profile-roles-section{padding:0 16px 17px}.profile-details{margin:0 16px}.profile-footer-actions{padding:15px 16px 18px;flex-direction:column}.profile-footer-actions a,.profile-footer-actions button{min-height:40px}}
 @media(prefers-reduced-motion:reduce){.member-card,.member-modal,.member-modal-card,.profile-avatar-3d,.profile-info-card,.profile-role-chip{transition:none!important;animation:none!important}}
+
+/* Cinematic Three.js profile reveal */
+.member-modal{opacity:1;visibility:visible;transition:visibility .72s step-end}
+.member-modal[hidden]{visibility:hidden;transition:none}
+.member-modal-backdrop{opacity:0;transition:opacity .72s cubic-bezier(.16,1,.3,1)}
+.member-modal.is-visible .member-modal-backdrop{opacity:1}
+.member-modal-card{transform:perspective(1500px) translate3d(0,54px,-100px) rotateX(13deg) rotateY(-5deg) scale(.88);opacity:0;filter:blur(7px);transition:transform .82s cubic-bezier(.16,1,.3,1),opacity .62s ease,filter .72s ease;will-change:transform,opacity,filter}
+.member-modal.is-open .member-modal-card{transform:perspective(1500px) translate3d(0,0,0) rotateX(0) rotateY(0) scale(1);opacity:1;filter:blur(0)}
+.member-modal-close{opacity:0;transform:translateY(-8px) rotate(-35deg);transition:opacity .35s ease .24s,transform .5s cubic-bezier(.2,.8,.2,1) .2s}
+.member-modal.is-open .member-modal-close{opacity:1;transform:translateY(0) rotate(0)}
+.profile-cover{isolation:isolate}
+.profile-3d-scene{position:absolute;inset:0;z-index:0;opacity:0;transform:scale(.78);transition:opacity .9s ease .12s,transform 1.1s cubic-bezier(.16,1,.3,1)}
+.member-modal.is-open .profile-3d-scene{opacity:1;transform:scale(1)}
+.profile-3d-scene canvas{display:block;width:100%;height:100%;pointer-events:none}
+.profile-cover-orb,.profile-cover-label,.profile-cover-crown{z-index:1}
+.profile-cover-orb{animation:solarFloat 5s ease-in-out infinite,solarGlow 3.5s ease-in-out infinite}
+.profile-main,.profile-info-grid,.profile-roles-section,.profile-details,.profile-footer-actions{animation:profileContentRise .72s both;animation-delay:.16s}
+.profile-info-grid{animation-delay:.24s}.profile-roles-section{animation-delay:.31s}.profile-details{animation-delay:.38s}.profile-footer-actions{animation-delay:.44s}
+@keyframes profileContentRise{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
+@keyframes solarGlow{0%,100%{filter:drop-shadow(0 0 5px #e8a63b55)}50%{filter:drop-shadow(0 0 17px #ffb638bb)}}
+@media(max-width:600px){.member-modal{padding:10px}.member-modal-card{max-height:90svh;transform:perspective(1000px) translate3d(0,42px,-65px) rotateX(10deg) scale(.9)}.member-modal.is-open .member-modal-card{transform:perspective(1000px) translate3d(0,0,0) rotateX(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.member-modal,.member-modal-backdrop,.member-modal-card,.member-modal-close,.profile-3d-scene,.profile-main,.profile-info-grid,.profile-roles-section,.profile-details,.profile-footer-actions{animation:none!important;transition:none!important;filter:none!important;transform:none!important}.member-modal.is-open .member-modal-card{opacity:1}.member-modal.is-open .member-modal-backdrop{opacity:1}}
