@@ -131,3 +131,16 @@
  .profile-cover-orb{animation:none!important}
  .profile-3d-scene{transition:opacity .7s ease!important}
 }
+
+/* Owner-only member administration */
+.owner-admin-panel{margin:20px 24px 24px;padding:17px;border:1px solid #765124;border-radius:13px;background:radial-gradient(ellipse at 100% 0%,#b77b261a,transparent 42%),linear-gradient(145deg,#1b1915,#111313);box-shadow:0 14px 35px #0005}
+.owner-admin-heading{margin-bottom:14px}.owner-admin-heading h3{margin:5px 0;color:#f0e9dc;font:800 16px Manrope}.owner-admin-heading p{margin:0;color:#99958b;font-size:10px;line-height:1.6}
+.admin-action-card{display:grid;gap:9px;margin-top:10px;padding:12px;border:1px solid #34312b;border-radius:9px;background:#151716}
+.admin-action-card label{color:#e4c184;font:700 10px "DM Sans";letter-spacing:.5px}
+.admin-action-card input,.admin-action-card textarea,.admin-action-card select{width:100%;min-width:0;box-sizing:border-box;padding:11px 12px;border:1px solid #393832;border-radius:7px;background:#0d0f10;color:#eee9df;font:500 11px "DM Sans";outline:none}
+.admin-action-card textarea{min-height:75px;resize:vertical}.admin-action-card input:focus,.admin-action-card textarea:focus,.admin-action-card select:focus{border-color:#bd873c;box-shadow:0 0 0 3px #bd873c20}
+.admin-action-card button,.admin-danger-actions button{min-height:38px;padding:0 12px;border:1px solid #94652d;border-radius:7px;background:linear-gradient(110deg,#3a2812,#21190f);color:#f0c477;font:700 9px "DM Sans";letter-spacing:.3px;cursor:pointer;transition:transform .2s,filter .2s}
+.admin-action-card button:hover,.admin-danger-actions button:hover{transform:translateY(-2px);filter:brightness(1.15)}.admin-action-card button:disabled{opacity:.5;cursor:wait;transform:none}
+.admin-action-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}.admin-danger-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}.admin-danger-actions button{border-color:#793c36;background:linear-gradient(110deg,#391b1b,#211313);color:#ef9d91}
+.admin-action-status{min-height:15px;margin:10px 2px 0;color:#e4bd77;font-size:10px;line-height:1.5}
+@media(max-width:600px){.owner-admin-panel{margin:16px 14px;padding:13px}.admin-action-buttons,.admin-danger-actions{grid-template-columns:1fr}.admin-action-card button,.admin-danger-actions button{min-height:42px}}
