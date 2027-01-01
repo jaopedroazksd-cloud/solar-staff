@@ -8,6 +8,8 @@ const pageInfo={
 const crumbLabels={overview:"VISÃO GERAL",team:"EQUIPE",hierarchy:"HIERARQUIA",performance:"DESEMPENHO",records:"REGISTROS"};
 let solarData=null;
 let currentPage="overview";
+let profileThreeCleanup=null;
+let profileThreeModule=null;
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function fmtDate(value){if(!value)return "—";const d=new Date(value);return Number.isNaN(d.getTime())?"—":new Intl.DateTimeFormat("pt-BR",{dateStyle:"short",timeStyle:"short"}).format(d)}
 function pageHeader(info){return '<div class="welcome-row"><div><div class="eyebrow"><span></span>CENTRAL DA EQUIPE</div><h1>'+info.title+'<span>.</span></h1><p>'+info.subtitle+'</p></div><div class="date-chip">◷ '+new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"long",year:"numeric"}).format(new Date())+'</div></div>'}
@@ -47,8 +49,42 @@ function openMember(id){
  const m=(solarData?.staff_members||[]).find(x=>String(x.id)===String(id));if(!m)return;
  const modal=document.getElementById("memberModal"),content=document.getElementById("memberModalContent");if(!modal||!content)return;
  const roles=(m.roles||[]).slice().sort((a,b)=>(b.position||0)-(a.position||0));
- content.innerHTML='<div class="profile-cover"><span class="profile-cover-orb">☀</span><span class="profile-cover-label">SOLAR TRADES · MEMBER PROFILE</span><span class="profile-cover-crown">♛</span></div><div class="profile-main"><div class="profile-avatar-3d"><img src="'+esc(m.avatar||"")+'" alt="Avatar de '+esc(m.name)+'"></div><div class="profile-identity"><span class="panel-kicker">INTEGRANTE DA EQUIPE</span><h2 id="memberModalName">'+esc(m.name)+'</h2><p>@'+esc(m.username||"discord-user")+'</p><span class="profile-primary-role">'+roleIcon(m.highest_role)+' '+esc(m.highest_role||"Equipe Solar")+'</span></div></div><div class="profile-info-grid"><article class="profile-info-card"><span>✦</span><small>CARGO PRINCIPAL</small><strong>'+esc(m.highest_role||"—")+'</strong></article><article class="profile-info-card"><span>◈</span><small>TOTAL DE CARGOS</small><strong>'+roles.length+'</strong></article><article class="profile-info-card"><span>◷</span><small>ENTROU NO SERVIDOR</small><strong>'+esc(m.joined_at?fmtDate(m.joined_at):"Não disponível")+'</strong></article><article class="profile-info-card"><span>◎</span><small>CONTA DISCORD CRIADA</small><strong>'+esc(discordCreatedAt(m.id))+'</strong></article></div><section class="profile-roles-section"><div class="profile-section-heading"><div><span class="panel-kicker">IDENTIDADE NO SERVIDOR</span><h3>Cargos do integrante</h3></div><span class="profile-role-count">'+roles.length+' CARGOS</span></div><div class="profile-role-chips">'+(roles.length?roles.map(r=>'<span class="profile-role-chip"><i style="--role-color:'+esc(r.color||"#b98532")+'"></i>'+esc(r.name)+'</span>').join(""):'<span class="profile-role-chip">Sem cargos adicionais</span>')+'</div></section><section class="profile-details"><div><small>NOME DE USUÁRIO</small><strong>@'+esc(m.username||"—")+'</strong></div><div><small>ID DO DISCORD</small><strong class="profile-id">'+esc(m.id)+'</strong></div></section><div class="profile-footer-actions"><a href="https://discord.com/users/'+encodeURIComponent(m.id)+'" target="_blank" rel="noopener noreferrer">ABRIR PERFIL NO DISCORD <span>↗</span></a><button type="button" data-copy-member="'+esc(m.id)+'">COPIAR ID <span>▣</span></button></div>';
- modal.hidden=false;document.body.classList.add("modal-open");requestAnimationFrame(()=>modal.classList.add("is-open"));
+ content.innerHTML='<div class="profile-cover"><div class="profile-3d-scene" id="profileThreeScene" aria-hidden="true"></div><span class="profile-cover-orb">☀</span><span class="profile-cover-label">SOLAR TRADES · MEMBER PROFILE</span><span class="profile-cover-crown">♛</span></div><div class="profile-main"><div class="profile-avatar-3d"><img src="'+esc(m.avatar||"")+'" alt="Avatar de '+esc(m.name)+'"></div><div class="profile-identity"><span class="panel-kicker">INTEGRANTE DA EQUIPE</span><h2 id="memberModalName">'+esc(m.name)+'</h2><p>@'+esc(m.username||"discord-user")+'</p><span class="profile-primary-role">'+roleIcon(m.highest_role)+' '+esc(m.highest_role||"Equipe Solar")+'</span></div></div><div class="profile-info-grid"><article class="profile-info-card"><span>✦</span><small>CARGO PRINCIPAL</small><strong>'+esc(m.highest_role||"—")+'</strong></article><article class="profile-info-card"><span>◈</span><small>TOTAL DE CARGOS</small><strong>'+roles.length+'</strong></article><article class="profile-info-card"><span>◷</span><small>ENTROU NO SERVIDOR</small><strong>'+esc(m.joined_at?fmtDate(m.joined_at):"Não disponível")+'</strong></article><article class="profile-info-card"><span>◎</span><small>CONTA DISCORD CRIADA</small><strong>'+esc(discordCreatedAt(m.id))+'</strong></article></div><section class="profile-roles-section"><div class="profile-section-heading"><div><span class="panel-kicker">IDENTIDADE NO SERVIDOR</span><h3>Cargos do integrante</h3></div><span class="profile-role-count">'+roles.length+' CARGOS</span></div><div class="profile-role-chips">'+(roles.length?roles.map(r=>'<span class="profile-role-chip"><i style="--role-color:'+esc(r.color||"#b98532")+'"></i>'+esc(r.name)+'</span>').join(""):'<span class="profile-role-chip">Sem cargos adicionais</span>')+'</div></section><section class="profile-details"><div><small>NOME DE USUÁRIO</small><strong>@'+esc(m.username||"—")+'</strong></div><div><small>ID DO DISCORD</small><strong class="profile-id">'+esc(m.id)+'</strong></div></section><div class="profile-footer-actions"><a href="https://discord.com/users/'+encodeURIComponent(m.id)+'" target="_blank" rel="noopener noreferrer">ABRIR PERFIL NO DISCORD <span>↗</span></a><button type="button" data-copy-member="'+esc(m.id)+'">COPIAR ID <span>▣</span></button></div>';
+ modal.hidden=false;modal.classList.remove("is-open","is-visible");document.body.classList.add("modal-open");void modal.offsetWidth;requestAnimationFrame(()=>{modal.classList.add("is-visible");setTimeout(()=>modal.classList.add("is-open"),90)});startProfileThree();
+}
+
+function closeMemberProfile(){
+ const modal=document.getElementById("memberModal");if(!modal||modal.hidden)return;
+ modal.classList.remove("is-open","is-visible");document.body.classList.remove("modal-open");
+ if(profileThreeCleanup){profileThreeCleanup();profileThreeCleanup=null}
+ setTimeout(()=>{modal.hidden=true;const scene=document.getElementById("profileThreeScene");if(scene)scene.replaceChildren()},620);
+}
+async function startProfileThree(){
+ const host=document.getElementById("profileThreeScene");if(!host)return;
+ try{
+  if(!profileThreeModule)profileThreeModule=await import("https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.module.js");
+  if(!host.isConnected)return;
+  const THREE=profileThreeModule,scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(42,1,.1,100);
+  camera.position.set(0,0,8);
+  const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:"low-power"});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.setSize(host.clientWidth||520,host.clientHeight||124);renderer.setClearColor(0x000000,0);host.replaceChildren(renderer.domElement);
+  const group=new THREE.Group();scene.add(group);
+  const gold=new THREE.MeshStandardMaterial({color:0xd99b42,metalness:.82,roughness:.24,transparent:true,opacity:.72});
+  const pale=new THREE.MeshStandardMaterial({color:0xffd78a,metalness:.72,roughness:.2,transparent:true,opacity:.42});
+  [0,1,2].forEach(n=>{const ring=new THREE.Mesh(new THREE.TorusGeometry(1.15+n*.29,.012,8,100),n===1?pale:gold);ring.rotation.set(.9+n*.24,.25+n*.35,.35*n);group.add(ring)});
+  const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.48,1),new THREE.MeshStandardMaterial({color:0xc9852b,metalness:.7,roughness:.25,wireframe:true,transparent:true,opacity:.42}));group.add(core);
+  const particlesGeo=new THREE.BufferGeometry(),positions=[];
+  for(let i=0;i<90;i++){const radius=1.3+Math.random()*2.4,angle=Math.random()*Math.PI*2;positions.push(Math.cos(angle)*radius,(Math.random()-.5)*2.5,Math.sin(angle)*radius)}
+  particlesGeo.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
+  const particles=new THREE.Points(particlesGeo,new THREE.PointsMaterial({color:0xf2bd63,size:.025,transparent:true,opacity:.65}));group.add(particles);
+  scene.add(new THREE.AmbientLight(0xffffff,.8));const light=new THREE.PointLight(0xffbd59,18,12);light.position.set(2,2,4);scene.add(light);
+  let frame=0,raf=0,alive=true;const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const resize=()=>{if(!alive)return;const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)};
+  const observer=new ResizeObserver(resize);observer.observe(host);
+  const render=()=>{if(!alive)return;raf=requestAnimationFrame(render);if(!reduce){group.rotation.y+=.0035;group.rotation.x=Math.sin(frame*.004)*.055;particles.rotation.y-=.0015;core.rotation.x+=.004;core.rotation.y-=.006;frame++}renderer.render(scene,camera)};
+  resize();render();
+  profileThreeCleanup=()=>{alive=false;cancelAnimationFrame(raf);observer.disconnect();renderer.dispose();particlesGeo.dispose();gold.dispose();pale.dispose();core.material.dispose();particles.material.dispose();renderer.domElement.remove()};
+ }catch(error){host.dataset.fallback="true"}
 }
 function renderHierarchy(){
  const roles=solarData.staff_roles||[],members=solarData.staff_members||[];
@@ -108,7 +144,7 @@ initializeSolarLogin();
 document.addEventListener("click",event=>{
  const member=event.target.closest("[data-member-id]");if(member){event.preventDefault();openMember(member.dataset.memberId);return}
  const modal=document.getElementById("memberModal");
- if(event.target.closest("[data-close-member]")){modal.classList.remove("is-open");document.body.classList.remove("modal-open");setTimeout(()=>{modal.hidden=true},220);return}
+ if(event.target.closest("[data-close-member]")){closeMemberProfile();return}
  const copy=event.target.closest("[data-copy-member]");if(copy){const value=copy.dataset.copyMember;const done=()=>{copy.innerHTML="ID COPIADO ✓"};if(navigator.clipboard?.writeText)navigator.clipboard.writeText(value).then(done).catch(()=>{copy.textContent=value});else copy.textContent=value}
 });
-document.addEventListener("keydown",event=>{if(event.key==="Escape"){const modal=document.getElementById("memberModal");if(modal&&!modal.hidden){modal.classList.remove("is-open");document.body.classList.remove("modal-open");setTimeout(()=>{modal.hidden=true},220)}}});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"){const modal=document.getElementById("memberModal");if(modal&&!modal.hidden){closeMemberProfile()}}});
