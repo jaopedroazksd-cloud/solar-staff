@@ -506,3 +506,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .solar-id-card-footer{position:relative;z-index:1;display:flex;justify-content:space-between;gap:8px;padding-top:11px;margin-top:10px;border-top:1px solid #d58a363d;color:#d99a42;font-size:7px;font-weight:800;letter-spacing:1px}
 .solar-id-card-footer span{color:#8f918c;text-align:right;overflow-wrap:anywhere}
 @media(max-width:600px){.solar-id-section{padding:17px 14px}.solar-id-card{padding:13px 12px 10px}.solar-id-card-person>img{width:60px;height:60px;flex-basis:60px}.solar-id-card-person-copy strong{font-size:14px}.solar-id-card-bottom{grid-template-columns:1fr 1fr}.solar-id-card-bottom>div:last-child{grid-column:1/-1}.solar-id-card-footer{font-size:6px;letter-spacing:.55px}}
+
+
+/* Refined Solar credential: identity details stay in the profile, card focuses on the unique ID */
+.solar-id-section{padding-top:16px;padding-bottom:18px}
+.solar-id-card-tag{padding:6px 9px;border:1px solid rgba(220,165,83,.3);border-radius:5px;color:#d8aa67;font-size:8px;font-weight:800;letter-spacing:1.1px}
+.solar-id-card{padding:17px 19px 12px;background:radial-gradient(ellipse at 88% 45%,rgba(221,137,44,.18),transparent 42%),linear-gradient(112deg,#17100b 0%,#101416 64%,#20170e 100%)}
+.solar-id-card:after{content:"✳";right:24px;top:48px;font-size:105px;color:#efa33a0d;transform:rotate(15deg)}
+.solar-id-card-top{padding-bottom:14px}
+.solar-id-brand small{letter-spacing:1.6px}
+.solar-id-number-area{position:relative;z-index:1;display:grid;gap:7px;padding:22px 4px 19px}
+.solar-id-number-area small{font-size:8px;font-weight:800;letter-spacing:1.5px;color:#b9a78d}
+.solar-id-number-area strong{font:900 clamp(27px,5vw,39px)/1.1 Manrope,sans-serif;letter-spacing:2px;color:#f4c47b;text-shadow:0 0 24px #e89a3828}
+.solar-id-number-area>span{font-size:7px;letter-spacing:1.25px;color:#827d73}
+.solar-id-card-footer{display:grid;gap:5px;justify-content:start;margin-top:0;padding:10px 4px 8px;border-top:1px solid #d58a363d}
+.solar-id-card-footer span{font-size:7px;letter-spacing:1.3px;color:#a99c89;text-align:left}
+.solar-id-card-footer strong{font:700 10px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.8px;color:#e8e1d6;overflow-wrap:anywhere}
+.solar-id-security-line{position:relative;z-index:1;display:flex;align-items:center;gap:7px;padding-top:9px;border-top:1px solid #d58a3625;color:#8c887f;font-size:6px;font-weight:800;letter-spacing:.8px}
+.solar-id-security-line i{width:5px;height:5px;flex:0 0 5px;border-radius:50%;background:#86d39a;box-shadow:0 0 8px #86d39a}
+.solar-id-security-line span:last-child{margin-left:auto;color:#c99b5c}
+@media(max-width:600px){.solar-id-card{padding:14px 13px 11px}.solar-id-number-area{padding:20px 3px 17px}.solar-id-number-area strong{font-size:29px}.solar-id-security-line{font-size:5px;letter-spacing:.45px}}
