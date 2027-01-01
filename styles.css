@@ -112,3 +112,22 @@
 @keyframes solarGlow{0%,100%{filter:drop-shadow(0 0 5px #e8a63b55)}50%{filter:drop-shadow(0 0 17px #ffb638bb)}}
 @media(max-width:600px){.member-modal{padding:10px}.member-modal-card{max-height:90svh;transform:perspective(1000px) translate3d(0,42px,-65px) rotateX(10deg) scale(.9)}.member-modal.is-open .member-modal-card{transform:perspective(1000px) translate3d(0,0,0) rotateX(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.member-modal,.member-modal-backdrop,.member-modal-card,.member-modal-close,.profile-3d-scene,.profile-main,.profile-info-grid,.profile-roles-section,.profile-details,.profile-footer-actions{animation:none!important;transition:none!important;filter:none!important;transform:none!important}.member-modal.is-open .member-modal-card{opacity:1}.member-modal.is-open .member-modal-backdrop{opacity:1}}
+
+/* Mobile tap polish + force the requested modal transition */
+.member-card,.team-row-button,.member-modal-close{ -webkit-tap-highlight-color:transparent; }
+.member-card{touch-action:manipulation;outline:none}
+.member-card:focus-visible{outline:1px solid #d9a34c;outline-offset:3px}
+.member-card:active{filter:brightness(1.04)}
+.member-modal{display:grid!important;opacity:1!important;visibility:visible!important}
+.member-modal[hidden]{display:none!important;visibility:hidden!important}
+.member-modal.is-visible .member-modal-backdrop{opacity:1}
+.member-modal-card{transition:transform .95s cubic-bezier(.16,1,.3,1),opacity .8s ease,filter .85s ease!important}
+.member-modal.is-open .member-modal-card{transition-delay:0s}
+.profile-3d-scene{transition:opacity 1.05s ease .16s,transform 1.25s cubic-bezier(.16,1,.3,1)!important}
+.profile-main,.profile-info-grid,.profile-roles-section,.profile-details,.profile-footer-actions{animation-duration:.9s}
+@media(prefers-reduced-motion:reduce){
+ .member-card{transition:none!important}
+ /* Keep the user-requested modal entrance, but stop continuous decorative motion. */
+ .profile-cover-orb{animation:none!important}
+ .profile-3d-scene{transition:opacity .7s ease!important}
+}
