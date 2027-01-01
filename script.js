@@ -57,7 +57,7 @@ function openMember(id){
 async function runOwnerAdminAction(button){
  const card=button.closest(".owner-admin-panel"),status=card?.querySelector("[data-admin-status]");if(!card||!status)return;
  const action=button.dataset.adminAction,targetId=document.querySelector("#memberModalContent .profile-id")?.textContent?.trim();if(!targetId)return;
- const roleId=card.querySelector("[data-admin-role]")?.value||"",reason=card.querySelector("[data-admin-reason]")?.value||"",message=card.querySelector("[data-admin-message]")?.value||"",duration=Number(card.querySelector("[data-admin-duration]")?.value||0);
+ const actionCard=button.closest(".admin-action-card");const roleId=card.querySelector("[data-admin-role]")?.value||"",reason=actionCard?.querySelector("[data-admin-reason]")?.value||"",message=card.querySelector("[data-admin-message]")?.value||"",duration=Number(card.querySelector("[data-admin-duration]")?.value||0);
  if((action==="add_role"||action==="remove_role")&&!roleId){status.textContent="Selecione um cargo primeiro.";return}
  if(action==="warn"&&!message.trim()){status.textContent="Escreva o aviso antes de enviar.";return}
  const labels={add_role:"Adicionar este cargo ao integrante?",remove_role:"Remover este cargo do integrante?",warn:"Enviar este aviso por mensagem privada?",timeout:"Aplicar timeout neste integrante?",kick:"Expulsar este integrante do servidor?",ban:"Banir este integrante do servidor?"};
