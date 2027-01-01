@@ -479,3 +479,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;will-change:auto!important}
   .member-card,.team-intro-banner,.login-card,.admin-action-card:focus-within{transform:none!important}
 }
+
+.admin-warning-hint{display:block;color:#a99a7e;font-size:9px;line-height:1.65;letter-spacing:.25px;padding:2px 1px}
+.admin-warning-hint::before{content:"↳";color:#d6aa61;margin-right:7px}
