@@ -144,3 +144,69 @@
 .admin-action-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}.admin-danger-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}.admin-danger-actions button{border-color:#793c36;background:linear-gradient(110deg,#391b1b,#211313);color:#ef9d91}
 .admin-action-status{min-height:15px;margin:10px 2px 0;color:#e4bd77;font-size:10px;line-height:1.5}
 @media(max-width:600px){.owner-admin-panel{margin:16px 14px;padding:13px}.admin-action-buttons,.admin-danger-actions{grid-template-columns:1fr}.admin-action-card button,.admin-danger-actions button{min-height:42px}}
+
+
+/* Owner Control Center — refined mobile-first controls */
+.owner-admin-panel{
+  position:relative;overflow:hidden;
+  border:1px solid #80602f;
+  background:radial-gradient(ellipse at 12% 0%,#d79a3b18,transparent 38%),linear-gradient(155deg,#1b1a17 0%,#111313 62%,#17140f 100%);
+  box-shadow:0 18px 44px #0007,inset 0 1px #ffffff0a;
+}
+.owner-admin-panel:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,#f2c875,#9b6728 55%,transparent)}
+.owner-admin-heading{position:relative;padding:2px 2px 13px 3px;border-bottom:1px solid #ffffff10}
+.owner-admin-heading .panel-kicker{display:inline-flex;align-items:center;gap:7px;color:#d7aa60;font-size:8px;letter-spacing:1.8px}
+.owner-admin-heading .panel-kicker:before{content:"";width:15px;height:1px;background:#c58d3b}
+.owner-admin-heading h3{font-size:17px;letter-spacing:-.35px}
+.owner-admin-heading p{max-width:390px;font-size:10px;color:#a7a196}
+.admin-action-card{position:relative;gap:11px;padding:14px;border:1px solid #39362f;border-radius:12px;background:linear-gradient(145deg,#1b1d1c,#121414 72%);box-shadow:0 7px 18px #0002;transition:border-color .22s,transform .22s,box-shadow .22s}
+.admin-action-card:focus-within{border-color:#87632f;box-shadow:0 0 0 1px #b9863a22,0 10px 24px #0004}
+.admin-action-card label{display:flex;align-items:center;gap:8px;color:#e7c78d;font-size:10px;letter-spacing:.65px}
+.admin-action-card label:before{content:"";width:6px;height:6px;border-radius:2px;background:#d6a04d;box-shadow:0 0 9px #d6a04d88}
+.admin-action-card input,.admin-action-card textarea,.admin-action-card select{
+ min-height:44px;padding:12px 13px;border:1px solid #3a3b37;border-radius:9px;
+ background:linear-gradient(180deg,#101212,#0c0e0f);color:#f1eee7;font-size:11px;
+ transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.admin-action-card textarea{min-height:88px;line-height:1.55}
+.admin-action-card input::placeholder,.admin-action-card textarea::placeholder{color:#777a75}
+.admin-action-card input:focus,.admin-action-card textarea:focus,.admin-action-card select:focus{border-color:#c18a3b;background:#111312;box-shadow:0 0 0 3px #c18a3b1c}
+.admin-action-card select{appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23d9ad69' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}
+.admin-action-card button,.admin-danger-actions button{
+ position:relative;display:flex;align-items:center;justify-content:center;gap:9px;min-height:45px;
+ padding:0 14px;border:1px solid #98703a;border-radius:9px;
+ background:linear-gradient(135deg,#493216,#2c2113 58%,#211a12);
+ color:#f2d29a;font-size:9px;font-weight:800;letter-spacing:.65px;
+ box-shadow:inset 0 1px #ffffff12,0 5px 13px #0003;
+ transition:transform .2s,border-color .2s,filter .2s,box-shadow .2s;
+}
+.admin-action-card button:before,.admin-danger-actions button:before{font-size:13px;line-height:1;color:#f1c477}
+.admin-action-card button[data-admin-action="add_role"]:before{content:"＋"}
+.admin-action-card button[data-admin-action="remove_role"]:before{content:"－"}
+.admin-action-card button[data-admin-action="warn"]:before{content:"✉"}
+.admin-action-card button[data-admin-action="timeout"]:before{content:"◷"}
+.admin-action-card button:hover,.admin-danger-actions button:hover{transform:translateY(-2px);filter:brightness(1.14);border-color:#d2a252;box-shadow:inset 0 1px #ffffff18,0 9px 20px #0005,0 0 16px #d49a3518}
+.admin-action-card button:active,.admin-danger-actions button:active{transform:translateY(0) scale(.985)}
+.admin-action-card button:focus-visible,.admin-danger-actions button:focus-visible{outline:2px solid #e1b461;outline-offset:3px}
+.admin-action-buttons{gap:9px}
+.admin-action-buttons button:first-child{background:linear-gradient(135deg,#5a3d18,#302212 65%,#241b10)}
+.admin-action-buttons button:nth-child(2){background:linear-gradient(135deg,#30291e,#1c1b18);border-color:#65543a;color:#d9c7a7}
+.admin-danger-actions{gap:9px;margin-top:13px}
+.admin-danger-actions button{min-height:46px;border-color:#75433e;background:linear-gradient(135deg,#482322,#2d1919 65%,#211515);color:#f0b0a7}
+.admin-danger-actions button:before{color:#f0a39a}
+.admin-danger-actions button[data-admin-action="kick"]:before{content:"↗"}
+.admin-danger-actions button[data-admin-action="ban"]:before{content:"⊘"}
+.admin-danger-actions button:hover{border-color:#bd6b60;box-shadow:0 8px 20px #0005,0 0 15px #a8423820}
+.admin-action-status{display:flex;align-items:center;gap:7px;min-height:28px;margin:12px 0 0;padding:7px 10px;border:1px solid #ffffff0c;border-radius:8px;background:#0e1010;color:#cdb27e;font-size:9px}
+.admin-action-status:empty{display:none}
+@media(max-width:600px){
+ .owner-admin-panel{margin:16px 12px 20px;padding:13px;border-radius:12px}
+ .owner-admin-heading{padding-bottom:12px}
+ .owner-admin-heading h3{font-size:16px}
+ .admin-action-card{padding:12px;gap:10px;border-radius:10px}
+ .admin-action-buttons,.admin-danger-actions{grid-template-columns:1fr 1fr;gap:8px}
+ .admin-action-card button,.admin-danger-actions button{min-height:43px;font-size:8px;padding:0 8px}
+ .admin-action-card textarea{min-height:82px}
+}
+@media(max-width:360px){.admin-action-buttons,.admin-danger-actions{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.admin-action-card,.admin-action-card button,.admin-danger-actions button{transition:none}}
